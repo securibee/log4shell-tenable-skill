@@ -57,7 +57,7 @@ The skill only reads data in Tenable. It never launches scans, creates tags or c
 2. Clone this repository into your Claude Code skills directory:
 
    ```bash
-   git clone <this repository's URL> ~/.claude/skills/log4shell-tenable
+   git clone https://github.com/securibee/log4shell-tenable-skill ~/.claude/skills/log4shell-tenable
    ```
 
 3. Restart Claude Code so it loads both the MCP server and the skill.
@@ -173,5 +173,5 @@ exposure_kit/              shared collection, assessment, ranking and rendering 
 schemas/                   exposure-plan.schema.json
 assets/                    report template, Tenable logo, Work Sans font and its licence
 tests/                     unit tests: python3 -m unittest discover -s tests -t .
-KIT_VERSION                the kit version this skill was built from (1.1.0)
+KIT_VERSION                the kit version this skill was built from (1.3.0)
 ```
