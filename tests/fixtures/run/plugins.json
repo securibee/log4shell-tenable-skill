@@ -1,0 +1,29 @@
+[
+  {
+    "plugin_id": "900001",
+    "name": "Demo Server Detection",
+    "family": "Web Servers",
+    "scan_type": "local",
+    "sensor": "nessus",
+    "published": "2099-01-02",
+    "source": "VM"
+  },
+  {
+    "plugin_id": "900050",
+    "name": "Demo Server < 2.4.1 RCE",
+    "family": "Web Servers",
+    "scan_type": "remote",
+    "sensor": "nessus",
+    "published": "2099-01-03",
+    "source": "VM"
+  },
+  {
+    "plugin_id": "990001",
+    "name": "Demo Server Remote Code Execution",
+    "family": "Component Vulnerability",
+    "scan_type": "remote",
+    "sensor": "tenable_was",
+    "published": "2099-01-03",
+    "source": "WAS"
+  }
+]

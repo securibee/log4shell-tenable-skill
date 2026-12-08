@@ -1,0 +1,31 @@
+Output 1:
+Hosts:
+Host: Hostname: app01.example.test, Asset ID: 00000000-0000-4000-8000-000000000001, IPv4: 127.0.0.1, 169.254.1.1, 192.0.2.10, First Seen: 2026-01-05T10:00:00.000Z, Last Seen: 2026-12-01T08:30:00.000Z
+Host: Hostname: app02, Asset ID: 00000000-0000-4000-8000-000000000002, IPv4: 198.51.100.7, First Seen: 2026-02-11T09:15:00.000Z, Last Seen: 2026-11-30T21:45:00.000Z
+Plugin Output:
+
+Path : /opt/example/bin/tool
+Version : 1.2.3
+  Nested indented line
+
+Output 2:
+Hosts:
+Host: Hostname: db01.example.test, Asset ID: 00000000-0000-4000-8000-000000000003, IPv4: 198.51.100.20, IPv6: 2001:db8::20, First Seen: 2026-03-01T00:00:00.000Z, Last Seen: 2026-12-02T03:00:00.000Z
+Plugin Output:
+
+Path : /usr/local/example/a
+Version : 2.0.0
+
+Path : /usr/local/example/b
+Version : 2.1.0
+... (truncated)
+
+Output 3:
+Hosts:
+Host: Hostname: web03, IPv4: 203.0.113.30, First Seen: 2026-04-04T12:00:00.000Z, Last Seen: 2026-11-29T16:20:00.000Z
+Plugin Output:
+
+Path : /srv/example
+Version : 3.0.1
+
+... and 4 more outputs

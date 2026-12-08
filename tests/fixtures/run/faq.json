@@ -1,0 +1,22 @@
+{
+  "url": "https://www.example.test/demo-faq",
+  "read_at": "2026-12-02T09:00:00Z",
+  "components": {
+    "demo": {
+      "cves": [
+        "CVE-2099-0001"
+      ],
+      "mitigations": [
+        "Disable the demo admin endpoint.",
+        "Block /admin at the reverse proxy."
+      ],
+      "exploitation": {
+        "in_the_wild": false,
+        "kev": false,
+        "kev_date": "",
+        "public_poc": true,
+        "as_of": "2026-12-02"
+      }
+    }
+  }
+}

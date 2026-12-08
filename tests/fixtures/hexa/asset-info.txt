@@ -1,0 +1,53 @@
+Asset Information: 00000000-0000-4000-8000-000000000001
+Hostnames: app01.example.test
+IPv4 Addresses: 192.0.2.10, 192.168.122.1
+IPv6 Addresses: 2001:db8::10
+FQDN: N/A
+Operating System: Example Linux 9.5
+MAC Addresses: N/A
+NetBIOS Name: N/A
+System Type: general-purpose
+
+Scan Information:
+  First Seen: 2026-01-05T10:00:00.000Z
+  Last Seen: 2026-12-01T08:30:00.000Z
+  Last Authenticated Scan: N/A
+
+Vulnerability Summary:
+  Critical: 1
+  High: 1
+  Medium: 16
+  Low: 35
+  Info: 0
+
+Asset Information: 00000000-0000-4000-8000-000000000002
+Hostnames: db01
+IPv4 Addresses: 198.51.100.20
+IPv6 Addresses: N/A
+FQDN: db01.example.test
+Operating System: N/A
+MAC Addresses: N/A
+NetBIOS Name: DB01
+System Type: general-purpose
+Agent: yes
+
+Scan Information:
+  First Seen: 2026-02-11T09:15:00.000Z
+  Last Seen: 2026-11-30T21:45:00.000Z
+  Last Authenticated Scan: 2026-11-30T21:00:00.000Z
+
+Asset Information: 00000000-0000-4000-8000-000000000003
+Hostnames: web01
+IPv4 Addresses: N/A
+IPv6 Addresses: N/A
+FQDN: N/A
+Operating System: N/A
+MAC Addresses: N/A
+NetBIOS Name: N/A
+System Type: N/A
+Agent: N/A
+
+Scan Information:
+  First Seen: 2026-03-01T00:00:00.000Z
+  Last Seen: 2026-12-02T03:00:00.000Z
+  Last Authenticated Scan: N/A

@@ -1,0 +1,217 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-03T00:00:00+00:00",
+  "skill": {
+    "name": "examplelib-tenable",
+    "version": "1.0.0",
+    "kit_version": "1.0.0"
+  },
+  "components": [
+    {
+      "id": "examplelib",
+      "name": "ExampleLib",
+      "cves": [
+        "CVE-2026-00000"
+      ],
+      "fixed": {
+        "1.2": "1.2.5"
+      },
+      "faq_url": "https://example.test/faq/examplelib",
+      "exploitation": {
+        "in_the_wild": true,
+        "kev": null,
+        "kev_date": "",
+        "public_poc": false,
+        "as_of": "2026-12-03"
+      },
+      "interim_mitigations": [
+        "Block 8443/tcp at the perimeter"
+      ],
+      "impact_ceiling": {
+        "rce": "medium"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source": "tenable-hexa",
+      "cve": "CVE-2026-00000",
+      "url": "",
+      "fetched_at": "2026-12-03T00:00:00+00:00",
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "coverage": {
+    "by_verdict": {
+      "vulnerable": 1,
+      "eol": 0,
+      "no-vendor-fix": 0,
+      "mitigated": 0,
+      "unknown": 1,
+      "likely-patched": 0,
+      "patched": 0,
+      "not-affected": 0,
+      "conflict": 0
+    },
+    "by_bucket": {
+      "FIRST": 1,
+      "NEXT": 0,
+      "SOON": 0,
+      "VERIFY": 1
+    },
+    "by_credential_state": {
+      "credentialed": 1,
+      "not-credentialed": 0,
+      "failed": 1,
+      "not-applicable": 0
+    },
+    "by_owner_source": {
+      "owner-file": 0,
+      "unassigned": 2
+    },
+    "unowned_actionable": 1,
+    "eol_assets": 0,
+    "rules_errors": 0,
+    "output_truncated_assets": []
+  },
+  "items": [
+    {
+      "key": "00000000-0000-4000-8000-000000000001",
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "hostname": "web01",
+      "fqdn": "web01.example.test",
+      "ip": "192.0.2.10",
+      "url": "",
+      "owner": "",
+      "owner_source": "unassigned",
+      "bucket": "FIRST",
+      "rank": 1,
+      "reason": "Internet-facing and vulnerable",
+      "compromise_note": "Assume compromise; check for exploitation since 2026-12-01.",
+      "action": "patch",
+      "fix_target": "1.2.5",
+      "installs": [
+        {
+          "component": "examplelib",
+          "version": "1.2.3",
+          "package": "",
+          "path": "/opt/examplelib",
+          "port": "8443",
+          "source_plugin": "900001",
+          "verdict": "vulnerable",
+          "verdict_label": "Vulnerable",
+          "verdict_detail": "",
+          "rule": "1",
+          "confidence": "high",
+          "truncated": false,
+          "evidence": [
+            {
+              "type": "tenable-plugin",
+              "source": "tenable-hexa",
+              "reference_id": "900001",
+              "url": "",
+              "observed": "1.2.3",
+              "expected": ">= 1.2.5",
+              "fetched_at": "2026-12-01T00:00:00Z"
+            }
+          ]
+        }
+      ],
+      "flags": {
+        "internet_facing": true,
+        "serves_requests": true,
+        "possible_compromise": true,
+        "stale": false,
+        "output_truncated": false,
+        "credential_state": "credentialed",
+        "unpatched_scan": null,
+        "unowned": true,
+        "eol": false
+      },
+      "interim_mitigations": [
+        "Block 8443/tcp at the perimeter"
+      ],
+      "verification": {
+        "rescan": true,
+        "plugins_should_stop": [
+          "900001"
+        ]
+      },
+      "context": {
+        "aes": null,
+        "acr": null,
+        "apa_level": null,
+        "last_seen": "2026-12-01T00:00:00Z"
+      }
+    }
+  ],
+  "verify_first": [
+    {
+      "key": "00000000-0000-4000-8000-000000000002",
+      "asset_id": "00000000-0000-4000-8000-000000000002",
+      "hostname": "db01",
+      "fqdn": "db01.example.test",
+      "ip": "198.51.100.20",
+      "url": "",
+      "owner": "",
+      "owner_source": "unassigned",
+      "bucket": "VERIFY",
+      "rank": null,
+      "reason": "Credentialed scan failed",
+      "compromise_note": "",
+      "action": null,
+      "fix_target": null,
+      "installs": [
+        {
+          "component": "examplelib",
+          "version": "",
+          "package": "",
+          "path": "",
+          "port": "",
+          "source_plugin": "",
+          "verdict": "unknown",
+          "verdict_label": "Unknown – verify",
+          "verdict_detail": "credentialed scan failed",
+          "rule": "6",
+          "confidence": "low",
+          "truncated": false,
+          "evidence": []
+        }
+      ],
+      "flags": {
+        "internet_facing": false,
+        "serves_requests": true,
+        "possible_compromise": false,
+        "stale": false,
+        "output_truncated": false,
+        "credential_state": "failed",
+        "unpatched_scan": null,
+        "unowned": true,
+        "eol": false
+      },
+      "interim_mitigations": [],
+      "verification": {
+        "rescan": true,
+        "plugins_should_stop": []
+      },
+      "context": {
+        "aes": null,
+        "acr": null,
+        "apa_level": null,
+        "last_seen": "2026-12-01T00:00:00Z"
+      },
+      "next_step": "Fix scan credentials and rescan."
+    }
+  ],
+  "handoffs": [
+    {
+      "target": "auth-failure-analyzer",
+      "reason": "Credentialed scan failed on one asset",
+      "file": "handoffs/auth-failure-analyzer.json",
+      "asset_ids": [
+        "00000000-0000-4000-8000-000000000002"
+      ]
+    }
+  ]
+}

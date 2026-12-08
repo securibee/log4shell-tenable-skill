@@ -1,0 +1,92 @@
+{
+  "a1": {
+    "name": "app1.example.test",
+    "ips": [
+      "203.0.113.5"
+    ],
+    "fqdns": [
+      "app1.example.test"
+    ],
+    "os": "Linux",
+    "sensors": [
+      "nessus"
+    ],
+    "auth_plugins": [
+      141118
+    ],
+    "unpatched_scan": "",
+    "http_service": "https",
+    "aes": 870,
+    "acr": 8,
+    "apa_level": "High",
+    "owner_tag": {
+      "category": "Owner",
+      "value": "web-team"
+    },
+    "last_seen": "2026-12-01T08:30:00.000Z"
+  },
+  "a2": {
+    "name": "db2",
+    "ips": [],
+    "fqdns": [],
+    "os": "Linux",
+    "sensors": [
+      "nessus_agent"
+    ],
+    "auth_plugins": [],
+    "unpatched_scan": "",
+    "http_service": "",
+    "aes": 650,
+    "acr": 7,
+    "apa_level": "",
+    "owner_tag": null,
+    "last_seen": "2026-12-01T08:30:00.000Z"
+  },
+  "a3": {
+    "name": "app3.example.test",
+    "ips": [
+      "198.51.100.13"
+    ],
+    "fqdns": [
+      "app3.example.test"
+    ],
+    "os": "Linux",
+    "sensors": [
+      "nessus"
+    ],
+    "auth_plugins": [
+      104410
+    ],
+    "unpatched_scan": "",
+    "http_service": "",
+    "aes": 400,
+    "acr": 5,
+    "apa_level": "",
+    "owner_tag": {
+      "category": "Owner",
+      "value": "web-team"
+    },
+    "last_seen": "2026-12-01T08:30:00.000Z"
+  },
+  "a4": {
+    "name": "app4.example.test",
+    "ips": [
+      "198.51.100.14"
+    ],
+    "fqdns": [
+      "app4.example.test"
+    ],
+    "os": "Linux",
+    "sensors": [
+      "nessus"
+    ],
+    "auth_plugins": [],
+    "unpatched_scan": "",
+    "http_service": "",
+    "aes": 300,
+    "acr": 4,
+    "apa_level": "",
+    "owner_tag": null,
+    "last_seen": "2026-12-01T08:30:00.000Z"
+  }
+}

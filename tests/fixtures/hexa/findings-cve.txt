@@ -1,0 +1,11 @@
+Found 3 findings (total: 3, offset: 0, limit: 200):
+
+- ID: 00000000-0000-4000-8000-00000000a001
+  Name: Example Product Remote Code Execution
+  Asset ID: 00000000-0000-4000-8000-000000000001 | State: ACTIVE | Severity: CRITICAL
+- ID: 00000000-0000-4000-8000-00000000a002
+  Name: Example Product Remote Code Execution
+  Asset ID: 00000000-0000-4000-8000-000000000002 | State: RESURFACED | Severity: CRITICAL
+- ID: 00000000-0000-4000-8000-00000000a003
+  Name: Example Product Remote Code Execution
+  Asset ID: 00000000-0000-4000-8000-000000000003 | State: FIXED | Severity: CRITICAL

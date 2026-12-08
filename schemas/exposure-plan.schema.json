@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exposure plan",
+  "description": "Ranked, owner-tagged handoff file written by every kit-built skill as exposure-plan.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "skill",
+    "components",
+    "sources",
+    "coverage",
+    "items",
+    "verify_first",
+    "handoffs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "kit_version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "kit_version": {
+          "type": "string"
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by_verdict",
+        "by_bucket",
+        "by_credential_state",
+        "by_owner_source",
+        "unowned_actionable",
+        "eol_assets",
+        "rules_errors",
+        "output_truncated_assets"
+      ],
+      "properties": {
+        "by_verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vulnerable",
+            "eol",
+            "no-vendor-fix",
+            "mitigated",
+            "unknown",
+            "likely-patched",
+            "patched",
+            "not-affected",
+            "conflict"
+          ],
+          "properties": {
+            "vulnerable": {
+              "type": "integer"
+            },
+            "eol": {
+              "type": "integer"
+            },
+            "no-vendor-fix": {
+              "type": "integer"
+            },
+            "mitigated": {
+              "type": "integer"
+            },
+            "unknown": {
+              "type": "integer"
+            },
+            "likely-patched": {
+              "type": "integer"
+            },
+            "patched": {
+              "type": "integer"
+            },
+            "not-affected": {
+              "type": "integer"
+            },
+            "conflict": {
+              "type": "integer"
+            }
+          }
+        },
+        "by_bucket": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "FIRST",
+            "NEXT",
+            "SOON",
+            "VERIFY"
+          ],
+          "properties": {
+            "FIRST": {
+              "type": "integer"
+            },
+            "NEXT": {
+              "type": "integer"
+            },
+            "SOON": {
+              "type": "integer"
+            },
+            "VERIFY": {
+              "type": "integer"
+            }
+          }
+        },
+        "by_credential_state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "credentialed",
+            "not-credentialed",
+            "failed",
+            "not-applicable"
+          ],
+          "properties": {
+            "credentialed": {
+              "type": "integer"
+            },
+            "not-credentialed": {
+              "type": "integer"
+            },
+            "failed": {
+              "type": "integer"
+            },
+            "not-applicable": {
+              "type": "integer"
+            }
+          }
+        },
+        "by_owner_source": {
+          "type": "object",
+          "description": "Keys are owner-file, unassigned and tag:<Category>.",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "unowned_actionable": {
+          "type": "integer"
+        },
+        "eol_assets": {
+          "type": "integer"
+        },
+        "rules_errors": {
+          "type": "integer"
+        },
+        "output_truncated_assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Counts of assets. by_verdict uses each asset's headline verdict (worst install). output_truncated_assets lists assets whose plugin output ends with the truncation marker, so more installs may exist."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "verify_first": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "handoffs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/handoff"
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "cves",
+        "fixed",
+        "faq_url",
+        "exploitation",
+        "interim_mitigations",
+        "impact_ceiling"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "cves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fixed": {
+          "type": "object",
+          "description": "Release branch to first fixed release.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "faq_url": {
+          "type": "string"
+        },
+        "exploitation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "in_the_wild",
+            "kev",
+            "kev_date",
+            "public_poc",
+            "as_of"
+          ],
+          "properties": {
+            "in_the_wild": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kev": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kev_date": {
+              "type": "string"
+            },
+            "public_poc": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "as_of": {
+              "type": "string"
+            }
+          }
+        },
+        "interim_mitigations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "impact_ceiling": {
+          "type": "object",
+          "description": "Impact class to level, e.g. rce: medium.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "cve",
+        "url",
+        "fetched_at",
+        "status",
+        "error"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "tenable-hexa, tenable-faq, osv, redhat, alpine, ..."
+        },
+        "cve": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "failed",
+            "skipped"
+          ]
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "description": "A data source and whether it was read."
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "asset_id",
+        "hostname",
+        "fqdn",
+        "ip",
+        "url",
+        "owner",
+        "owner_source",
+        "bucket",
+        "rank",
+        "reason",
+        "compromise_note",
+        "action",
+        "fix_target",
+        "installs",
+        "flags",
+        "interim_mitigations",
+        "verification",
+        "context"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "The plan's identity for the asset: Tenable asset ID, else name|ip, else URL. Unique within a plan."
+        },
+        "asset_id": {
+          "type": "string",
+          "description": "Tenable asset ID; empty when the asset has none (use key, hostname or ip)."
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "fqdn": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "Web application URL for WAS assets, else empty."
+        },
+        "owner": {
+          "type": "string",
+          "description": "Owner name; empty when owner_source is unassigned."
+        },
+        "owner_source": {
+          "type": "string",
+          "pattern": "^(owner-file|unassigned|tag:.+)$"
+        },
+        "bucket": {
+          "enum": [
+            "FIRST",
+            "NEXT",
+            "SOON",
+            "VERIFY"
+          ]
+        },
+        "rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "1..n across FIRST, NEXT, SOON; null for VERIFY entries."
+        },
+        "reason": {
+          "type": "string"
+        },
+        "compromise_note": {
+          "type": "string",
+          "description": "Non-empty only when flags.possible_compromise."
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for VERIFY entries, which have no action until verified."
+        },
+        "fix_target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Package version plus advisory ID, an upstream release, or CVE IDs; null for VERIFY entries."
+        },
+        "installs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/install"
+          }
+        },
+        "flags": {
+          "$ref": "#/$defs/flags"
+        },
+        "interim_mitigations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "next_step": {
+          "type": "string",
+          "description": "What to do to verify this asset. Present on verify_first entries; optional."
+        }
+      },
+      "description": "One asset. items[] holds ranked, actionable assets (bucket FIRST, NEXT or SOON); verify_first[] holds assets that could not be verified (bucket VERIFY, rank null, action null)."
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "version",
+        "package",
+        "path",
+        "port",
+        "source_plugin",
+        "verdict",
+        "verdict_label",
+        "verdict_detail",
+        "rule",
+        "confidence",
+        "truncated",
+        "evidence"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "description": "Id of the entry in components[] this install belongs to."
+        },
+        "version": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string",
+          "description": "Install path; empty for WAS and for findings with no inventory."
+        },
+        "port": {
+          "type": "string",
+          "description": "Port from the finding when exactly one is known, else empty."
+        },
+        "source_plugin": {
+          "type": "string",
+          "description": "Tenable plugin ID that reported this install, else empty."
+        },
+        "verdict": {
+          "enum": [
+            "vulnerable",
+            "eol",
+            "no-vendor-fix",
+            "mitigated",
+            "unknown",
+            "likely-patched",
+            "patched",
+            "not-affected",
+            "conflict"
+          ]
+        },
+        "verdict_label": {
+          "type": "string"
+        },
+        "verdict_detail": {
+          "type": "string",
+          "description": "Free-text finer verdict. Playbooks branch only on verdict."
+        },
+        "rule": {
+          "type": "string",
+          "description": "Verdict rule that settled this install, e.g. 1, 3, 4a, 5, 1+3."
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when the plugin output behind this install was cut off."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "description": "One install of a component and its own verdict."
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "source",
+        "reference_id",
+        "url",
+        "observed",
+        "expected",
+        "fetched_at"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "tenable-plugin",
+            "vendor-feed",
+            "upstream-version",
+            "credential",
+            "absence"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "reference_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        }
+      },
+      "description": "One fact behind a verdict. Empty string where a field does not apply."
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "internet_facing",
+        "serves_requests",
+        "possible_compromise",
+        "stale",
+        "output_truncated",
+        "credential_state",
+        "unpatched_scan",
+        "unowned",
+        "eol"
+      ],
+      "properties": {
+        "internet_facing": {
+          "type": "boolean"
+        },
+        "serves_requests": {
+          "type": "boolean",
+          "description": "False only when the skill can show the component does not serve requests (for example command-line use only) and the install list is complete. False ranks an actionable host Fix SOON instead of Fix NEXT."
+        },
+        "possible_compromise": {
+          "type": "boolean"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "output_truncated": {
+          "type": "boolean"
+        },
+        "credential_state": {
+          "enum": [
+            "credentialed",
+            "not-credentialed",
+            "failed",
+            "not-applicable"
+          ]
+        },
+        "unpatched_scan": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "unowned": {
+          "type": "boolean",
+          "description": "True when owner_source is unassigned."
+        },
+        "eol": {
+          "type": "boolean",
+          "description": "True when any install has the eol verdict."
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rescan",
+        "plugins_should_stop"
+      ],
+      "properties": {
+        "rescan": {
+          "type": "boolean"
+        },
+        "plugins_should_stop": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          }
+        }
+      },
+      "description": "Rescan, then these plugin IDs should no longer fire."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aes",
+        "acr",
+        "apa_level",
+        "last_seen"
+      ],
+      "properties": {
+        "aes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "acr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "apa_level": {
+          "enum": [
+            "critical",
+            "high",
+            null
+          ]
+        },
+        "last_seen": {
+          "type": "string"
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "reason",
+        "file",
+        "asset_ids"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "Path under handoffs/."
+        },
+        "asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Plan keys, not necessarily Tenable asset IDs: the same values as items[].key and verify_first[].key. A host with no Tenable asset ID is keyed by name|ip or by URL, so a reader joins this list to the plan on key, and reads asset_id from the entry."
+        }
+      },
+      "description": "A follow-up file for another skill. A skill never runs another skill itself."
+    }
+  }
+}

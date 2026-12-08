@@ -1,0 +1,11 @@
+Found 3 assets (total: 3, offset: 0, limit: 200):
+
+- ID: 00000000-0000-4000-8000-000000000001
+  Name: app01.example.test
+  Class: DEVICE | AES: 836 | ACR: 7
+- ID: 00000000-0000-4000-8000-000000000002
+  Name: app02.example.test
+  Class: DEVICE | AES: 774 | ACR: 6
+- ID: 00000000-0000-4000-8000-000000000003
+  Name: db01.example.test
+  Class: DEVICE | AES: N/A | ACR: N/A

@@ -1,0 +1,18 @@
+Output 1:
+Hosts:
+Host: Hostname: app01.example.test, Asset ID: 00000000-0000-4000-8000-000000000001, IPv4: 192.0.2.10, First Seen: 2026-01-05T10:00:00.000Z, Last Seen: 2026-12-01T08:30:00.000Z
+Plugin Output:
+
+Path : /opt/example/lib/example-core-2.25.3.jar
+Version : 2.25.3
+
+Output 2:
+Hosts:
+Host: Hostname: db01.example.test, Asset ID: 00000000-0000-4000-8000-000000000002, IPv4: 198.51.100.20, First Seen: 2026-02-11T09:15:00.000Z, Last Seen: 2026-11-30T21:45:00.000Z
+Plugin Output:
+
+Path : /opt/example/lib/example-core-2.14.1.jar
+Version
+  ... (truncated)
+
+... limited to the first 10 findings

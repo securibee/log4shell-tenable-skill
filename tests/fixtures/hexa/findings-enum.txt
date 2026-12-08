@@ -1,0 +1,14 @@
+Found 4 findings (total: 4, offset: 0, limit: 200):
+
+- ID: 00000000-0000-4000-8000-00000000b001
+  Name: Example Product Detection
+  Asset ID: 00000000-0000-4000-8000-000000000001 | State: ACTIVE | Severity: INFO
+- ID: 00000000-0000-4000-8000-00000000b002
+  Name: Example Product Detection
+  Asset ID: 00000000-0000-4000-8000-000000000002 | State: ACTIVE | Severity: INFO
+- ID: 00000000-0000-4000-8000-00000000b003
+  Name: Example Product 9000011 Detection
+  Asset ID: 00000000-0000-4000-8000-000000000003 | State: ACTIVE | Severity: INFO
+- ID: 00000000-0000-4000-8000-00000000b004
+  Name: Example Product Detection
+  Asset ID: 00000000-0000-4000-8000-000000000004 | State: FIXED | Severity: INFO

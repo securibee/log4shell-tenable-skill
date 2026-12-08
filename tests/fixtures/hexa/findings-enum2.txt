@@ -1,0 +1,5 @@
+Found 1 findings (total: 1, offset: 0, limit: 200):
+
+- ID: 00000000-0000-4000-8000-00000000d001
+  Name: Example Product Web Application Detection
+  Asset ID: 00000000-0000-4000-8000-000000000003 | State: ACTIVE | Severity: MEDIUM

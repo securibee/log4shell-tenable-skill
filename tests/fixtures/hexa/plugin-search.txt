@@ -1,0 +1,22 @@
+Plugins matching CVE-2026-100001 (page 1)
+
+Plugin 900001: Example Product Detection
+  Family: Misc.
+  Sensor: nessus
+  Scan Type: remote
+  Supported Sensors: nessus, nessus_agent, tenable_was
+  Published: 03/14/2026
+
+Plugin 900001: Example Product Detection
+  Family: Misc.
+  Sensor: nessus_agent
+  Scan Type: local
+  Supported Sensors: nessus, nessus_agent, tenable_was
+  Published: 03/14/2026
+
+Plugin 900002: Example Product Web Application Detection
+  Family: Web Applications
+  Sensor: tenable_was
+  Scan Type: remote
+  Supported Sensors: tenable_was
+  Published: 11/02/2026
